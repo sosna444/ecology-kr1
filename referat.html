@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тренажёр по экологии, реферат</title>
+<style>
+:root{--bg:#f6f5f1;--surface:#ffffff;--surface2:#efede7;--text:#1b1d1f;--muted:#5d6166;--line:#dcd8cf;--accent:#0e6b6b;--accent-text:#ffffff;--mark:#ffe58a;--mark-text:#1b1d1f;--good:#1f7a3f;--good-soft:#dcf2e2;--bad:#b3261e;--bad-soft:#fbe1de;--warn-soft:#fff1c9}
+@media (prefers-color-scheme:dark){:root{--bg:#141618;--surface:#1c1f22;--surface2:#24282c;--text:#eceae5;--muted:#a3a7ab;--line:#33383d;--accent:#5fc7c0;--accent-text:#08201f;--mark:#ffd84d;--mark-text:#15181b;--good:#6fd193;--good-soft:#1c3324;--bad:#ff8a80;--bad-soft:#3a1f1d;--warn-soft:#3a3218}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 80px}
+.brand-title{font-weight:700;font-size:22px;margin:0}
+.brand-sub{color:var(--muted);font-size:14px;margin:0}
+.site-nav{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.site-nav a{font-size:14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:600}
+.site-nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.tabs{display:flex;gap:4px;margin:16px 0 14px;background:var(--surface2);padding:4px;border-radius:10px;overflow-x:auto}
+.tabs button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px 6px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+mark{background:var(--mark);color:var(--mark-text);padding:0 .15em;border-radius:3px;font-weight:600}
+.lead{color:var(--muted);font-size:15px;margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.btn{font:inherit;font-size:16px;padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:600}
+.btn.good{background:var(--good-soft);border-color:var(--good);color:var(--text)}
+.btn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--text)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;min-width:120px}
+.bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.small{font-size:14px;color:var(--muted)}
+/* запоминалки */
+.mn{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start}
+.mn .big{font-weight:800;font-size:22px;line-height:1.1;color:var(--accent);text-align:center;background:var(--surface2);border-radius:10px;padding:14px 4px;word-break:break-word}
+.mn h3{margin:0 0 4px;font-size:17px}
+.mn p{margin:0}
+.mn .tip{margin-top:6px;font-size:14px;color:var(--muted)}
+.mn-hide .m-body{filter:blur(6px);user-select:none}
+/* карточки */
+.flash{min-height:210px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;font-size:19px}
+.flash .q{font-weight:600}
+.flash .a{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:18px}
+.flash .hint{margin-top:16px;font-size:14px;color:var(--muted)}
+/* тест */
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:var(--good-soft);border-color:var(--good)}
+.opt.no{background:var(--bad-soft);border-color:var(--bad)}
+.qnum{font-size:14px;color:var(--muted);margin-bottom:6px}
+.qtext{font-weight:600;font-size:18px;margin-bottom:6px}
+/* пересказ */
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps span{flex:1;text-align:center;font-size:14px;padding:6px 2px;border-radius:8px;background:var(--surface2);color:var(--muted)}
+.steps span.on{background:var(--accent);color:var(--accent-text);font-weight:600}
+.steps span.done{background:var(--good-soft);color:var(--text)}
+textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin:10px 0}
+.pt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.pt input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--accent)}
+h2{font-size:19px;margin:0 0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="brand-title">Экология</p>
+  <p class="brand-sub">Реферат «Место человечества в биосфере»</p>
+  <nav class="site-nav" aria-label="Разделы"><a href="./">КР1</a><a href="kr2.html">КР2</a><a href="zachet.html">Зачёт</a><a href="referat.html" aria-current="page">Реферат</a></nav>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="story">Пересказ</button>
+    <button role="tab" data-tab="mnemo">Запоминалки</button>
+    <button role="tab" data-tab="cards">Карточки</button>
+    <button role="tab" data-tab="quiz">Тест</button>
+  </div>
+  <div id="view"></div>
+</div>
+<script>
+// Данные для страницы «Реферат»
+const STORY = {
+  intro: 'Весь реферат — это история про дом и жильца. Запомни 4 шага: ==Дом → Жилец → Счёт → Ремонт==.',
+  parts: [
+    { t: '1. Дом', sub: 'Биосфера — наш дом',
+      hint: 'Кто придумал слово, кто — учение? Из чего дом сделан? Что такое ноосфера?',
+      pts: [
+        'Биосфера — живая оболочка Земли: низ атмосферы (до озона, 20–25 км), вся гидросфера, верх литосферы.',
+        'Слово ввёл Зюсс (1875), учение создал Вернадский (книга «Биосфера», 1926).',
+        '7 типов вещества: живое, биогенное, косное, биокосное, радиоактивное, рассеянные атомы, космическое.',
+        'Ноосфера — «сфера разума»: когда развитие биосферы определяет разум человека. Это цель, а не то, что уже есть.',
+        'Антропоцен — эпоха, когда человек стал главной силой, меняющей Землю.'
+      ] },
+    { t: '2. Жилец', sub: 'Человек ломает дом',
+      hint: 'Сколько нас? Что с климатом? Что с животными? Что с мусором?',
+      pts: [
+        'Людей 8,2 млрд, пик — около 10,3 млрд в 2080-х.',
+        'Климат: 2024 год — самый тёплый, +1,55 °C. Россия теплеет в 2,5 раза быстрее мира.',
+        'CO₂ от топлива в 2025 году — рекорд, 38,1 млрд т.',
+        'Популяции позвоночных с 1970 года упали на 73 % (это средний спад, а не 73 % исчезнувших видов). Пресноводные — −85 %.',
+        'Мусор: 2,3 → 3,8 млрд т к 2050 году. Договор о пластике в 2025 году не приняли.'
+      ] },
+    { t: '3. Счёт', sub: 'Насколько всё плохо',
+      hint: 'Сколько границ нарушено? Когда кончается «бюджет» природы? Что в России?',
+      pts: [
+        'Планетарные границы (Рокстрём, 2009): 9 процессов, нарушены 7. Целы только озон и аэрозоли.',
+        'Экологический след больше биоёмкости: мы тратим 1,73 планеты.',
+        'День экологического долга в 2026 году — 30 июля: дальше живём в долг.',
+        'Россия: лес — 46,4 % территории, ООПТ — 14,3 %, выбросы 2 042 млн т CO₂-экв., примерно 60 % поглощают леса.'
+      ] },
+    { t: '4. Ремонт', sub: 'Что делать',
+      hint: 'Какая концепция? Какие соглашения? Какие технологии? Есть ли успехи?',
+      pts: [
+        'Устойчивое развитие (1987): жить так, чтобы не отнимать возможностей у будущих поколений.',
+        '17 Целей устойчивого развития ООН до 2030 года, по плану идут только 20 % задач.',
+        'Парижское соглашение (2015): потепление ниже 2 °C. Куньминско-Монреальская программа (2022): охранять 30 % суши и морей к 2030 году.',
+        'Зелёные технологии и экономика замкнутого цикла. По ЮНЕП дороже всего — «ничего не менять».',
+        'Успехи: тигров 3 200 → 5 700, восстановились тунец и зелёная черепаха.'
+      ] }
+  ],
+  outro: 'Вывод одной фразой: ==человек — часть биосферы, но стал главной силой, которая её меняет, и уже вышел за безопасные пределы. Выход — управлять своим влиянием с опорой на науку==.'
+};
+
+const MNEMO = [
+  { k: 'Число 73', big: '73', t: 'Главное число реферата',
+    m: 'Оно встречается дважды. Популяции животных упали ==на 73 %==, а природу мы тратим ==на 73 % быстрее==, чем она восстанавливается, — это ==1,73 планеты==.',
+    tip: 'Спросят про животных или про планеты — отвечай «73».' },
+  { k: '30 июля', big: '30.07', t: 'День экологического долга 2026',
+    m: 'У природы «лето кончилось» ==30 июля==. Остальные ==5 месяцев== года живём в долг.',
+    tip: 'Год длится 12 месяцев, а природы хватает на 7 — отсюда 1,73 планеты (12 ÷ 7 ≈ 1,7).' },
+  { k: '7 из 9', big: '7/9', t: 'Планетарные границы',
+    m: 'Из 9 границ нарушено ==7==. Целы только две буквы — ==О и А==: ==О==зон и ==А==эрозоли.',
+    tip: 'Последним в 2025 году нарушено закисление океана.' },
+  { k: '7 типов вещества', big: '7', t: 'Вещество по Вернадскому',
+    m: 'Фраза: «==Ж==ила ==Б==абушка ==К==осая, ==Б==егала ==Р==обко, ==Р==ассыпая ==К==осмос».',
+    tip: 'Живое, Биогенное, Косное, Биокосное, Радиоактивное, Рассеянные атомы, Космическое.' },
+  { k: 'Зюсс и Вернадский', big: '1875 → 1926', t: 'Кто придумал биосферу',
+    m: '==Зюсс== придумал ==слово== (1875), ==Вернадский== через ~50 лет дал ==смысл== — книга «Биосфера» (1926).',
+    tip: '«Зюсс — звук, Вернадский — суть».' },
+  { k: 'Ноосфера', big: 'νόος', t: 'Сфера разума',
+    m: '«Ноос» по-гречески — ==разум==. Ноосфера — когда биосферой ==управляет разум== человека. Для Вернадского это ==цель на будущее==.',
+    tip: 'Ноутбук — «умная» вещь, ноосфера — «умная» сфера.' },
+  { k: '1,55 °C', big: '+1,55°', t: 'Самый тёплый 2024 год',
+    m: 'Цель Парижа — не перейти ==1,5 °C==. В ==2024== году впервые ==перешагнули==: +1,55 °C.',
+    tip: 'Россия теплеет ==в 2,5 раза быстрее== мира.' },
+  { k: 'Население', big: '8 → 10', t: 'Сколько людей',
+    m: 'Сейчас ==8,2 млрд==, пик — ==10,3 млрд в 2080-х==. Запомни: «восемь сейчас, десять потом».',
+    tip: '' },
+  { k: 'Мусор', big: '2,3 → 3,8', t: 'Твёрдые отходы в мире',
+    m: '==2,3 млрд т== сейчас → ==3,8 млрд т к 2050 году==. Цифры «23» и «38» — как номера домов.',
+    tip: 'По ЮНЕП самый дорогой сценарий — «ничего не менять».' },
+  { k: 'Даты соглашений', big: '87·15·22', t: 'Главные документы',
+    m: '==1987== — Монреальский протокол (озон) и устойчивое развитие. ==2015== — Парижское соглашение и 17 ЦУР. ==2022== — «==30 к 30==»: охранять 30 % природы к 2030 году.',
+    tip: 'Рокстрём придумал планетарные границы в 2009 году.' },
+  { k: 'Россия', big: '½ лес', t: 'Россия в цифрах',
+    m: '==Почти половина== страны — лес (==46,4 %==). Охраняемых территорий ==14,3 %==. Леса поглощают около ==60 %== выбросов.',
+    tip: '' },
+  { k: 'Тигры', big: '3,2 → 5,7', t: 'Охрана работает',
+    m: 'Тигров было ==3 200== (2010), стало ==5 700== (2025): почти ==вдвое больше==.',
+    tip: 'Ещё восстановились тунец и зелёная морская черепаха.' },
+  { k: 'Очистка сточных вод', big: 'МБОО', t: 'Полный цикл, 4 шага',
+    m: '«==М==ой ==Б==рат ==О==божает ==О==гурцы»: ==М==еханическая → ==Б==иологическая → ==О==беззараживание → ==О==садок.',
+    tip: 'Механика: решётки, песколовки, отстойники. Биология: аэротенки с активным илом. Обеззараживание: хлор, озон, УФ.' },
+  { k: 'Питьевая вода', big: 'ЗКОФО', t: 'Подготовка, 5 шагов',
+    m: '«==З==ачем ==К==от ==О==пять ==Ф==ыркает? ==О==биделся»: ==З==абор → ==К==оагуляция → ==О==тстаивание → ==Ф==ильтр из песка → ==О==беззараживание.',
+    tip: '' },
+  { k: 'Правило 10 %', big: '10 %', t: 'Почему цепи короткие',
+    m: 'На каждый следующий уровень переходит ==только 10 %== энергии: 1000 → 100 → 10 → 1. Поэтому звеньев ==4–5==.',
+    tip: '' }
+];
+
+const CARDS = [
+  ['Что такое биосфера?', 'Живая оболочка Земли: низ атмосферы, вся гидросфера, верх литосферы.'],
+  ['Границы биосферы?', 'Вверх — до озонового слоя (20–25 км), вниз — дно океана (>10 км) и несколько км в земле.'],
+  ['Кто ввёл слово «биосфера» и когда?', 'Зюсс, 1875 год.'],
+  ['Кто создал учение о биосфере?', 'Вернадский, книга «Биосфера», 1926 год.'],
+  ['7 типов вещества по Вернадскому?', 'Живое, биогенное, косное, биокосное, радиоактивное, рассеянные атомы, космическое.'],
+  ['Функции живого вещества?', 'Газовая, концентрационная, окислительно-восстановительная, биохимическая.'],
+  ['Что такое ноосфера?', 'Сфера разума: развитие биосферы определяет разум человека. Цель, а не готовое состояние.'],
+  ['Что такое антропоцен?', 'Эпоха, когда человек стал главной силой, меняющей Землю.'],
+  ['Сколько людей сейчас и сколько будет на пике?', '8,2 млрд; пик около 10,3 млрд в 2080-х.'],
+  ['Насколько тёплым был 2024 год?', '+1,55 °C к доиндустриальному уровню — впервые выше 1,5 °C.'],
+  ['Во сколько раз быстрее теплеет Россия?', 'Примерно в 2,5 раза быстрее мира.'],
+  ['Выбросы CO₂ от топлива в 2025 году?', 'Рекорд — 38,1 млрд т.'],
+  ['На сколько упали популяции позвоночных с 1970 года?', 'На 73 % (средний спад отслеживаемых популяций).'],
+  ['Почему 73 % — не «исчезли 73 % животных»?', 'Это средний спад численности популяций, а не доля исчезнувших видов.'],
+  ['Кто пострадал сильнее всего?', 'Пресноводные виды: −85 %.'],
+  ['Главная причина утраты биоразнообразия?', 'Разрушение мест обитания (прежде всего из-за сельского хозяйства).'],
+  ['Сколько мусора будет к 2050 году?', '3,8 млрд т (сейчас 2,3 млрд т).'],
+  ['Что такое планетарные границы? Кто, когда?', '9 процессов, от которых зависит устойчивость Земли. Рокстрём, 2009.'],
+  ['Сколько границ нарушено? Какие целы?', 'Нарушено 7 из 9. Целы озон и аэрозоли.'],
+  ['Что такое экологический след?', 'Площадь продуктивной земли и воды, нужная для нашего потребления и отходов.'],
+  ['Что такое биоёмкость?', 'Сколько ресурсов природа способна восстановить за год.'],
+  ['Что такое День экологического долга? Когда в 2026?', 'Дата, когда израсходовано всё, что природа восстанавливает за год. 30 июля.'],
+  ['Сколько планет мы тратим?', '1,73 планеты.'],
+  ['Лесистость России?', '46,4 % территории.'],
+  ['Доля ООПТ в России?', '14,3 % территории.'],
+  ['Что такое устойчивое развитие?', 'Удовлетворять свои нужды, не отнимая возможностей у будущих поколений (1987).'],
+  ['Сколько Целей устойчивого развития и сколько задач идёт по плану?', '17 целей, по плану — только 20 % задач.'],
+  ['Парижское соглашение?', '2015 год: удержать потепление ниже 2 °C, стремиться к 1,5 °C.'],
+  ['Куньминско-Монреальская программа?', '2022 год: охранять 30 % суши и морей к 2030 году («30 к 30»).'],
+  ['Пример, что охрана работает?', 'Тигров стало 5 700 вместо 3 200; восстановились тунец и зелёная черепаха.'],
+  ['Полный цикл очистки сточных вод?', 'Механическая → биологическая → обеззараживание → обработка осадка.'],
+  ['Подготовка питьевой воды?', 'Забор → коагуляция → отстаивание → фильтр из песка → обеззараживание.'],
+  ['Парниковый эффект?', 'CO₂, метан, пар задерживают тепло Земли; человек их добавляет → потепление.'],
+  ['Что разрушает озон и что их запретило?', 'Фреоны; Монреальский протокол (1987).'],
+  ['Кислотные дожди?', 'Оксиды серы и азота + вода → кислоты, pH < 5,6.'],
+  ['Как нефтянка влияет на природу?', 'Разливы нефти, сжигание попутного газа, выбросы, загрязнение почв и подземных вод.']
+];
+
+const QUIZ = [
+  ['Кто ввёл термин «биосфера»?', ['Зюсс', 'Вернадский', 'Геккель', 'Тэнсли'], 0],
+  ['В каком году вышла книга Вернадского «Биосфера»?', ['1875', '1926', '1987', '2009'], 1],
+  ['Что такое ноосфера?', ['Сфера разума', 'Озоновый слой', 'Сфера воды', 'Сфера техники'], 0],
+  ['Сколько типов вещества выделял Вернадский?', ['4', '5', '7', '9'], 2],
+  ['Какое вещество — почва?', ['Косное', 'Биокосное', 'Биогенное', 'Живое'], 1],
+  ['Нефть и уголь — это какое вещество?', ['Живое', 'Косное', 'Биогенное', 'Космическое'], 2],
+  ['Верхняя граница биосферы — это…', ['Озоновый слой, 20–25 км', '5 км', '100 км', 'Облака, 2 км'], 0],
+  ['На сколько упали популяции позвоночных с 1970 года?', ['На 30 %', 'На 50 %', 'На 73 %', 'На 95 %'], 2],
+  ['Какие животные пострадали сильнее всего?', ['Морские', 'Пресноводные', 'Наземные', 'Птицы'], 1],
+  ['Сколько планет тратит человечество?', ['1,0', '1,25', '1,73', '3'], 2],
+  ['Когда был День экологического долга в 2026 году?', ['1 января', '30 июля', '31 декабря', '1 мая'], 1],
+  ['Сколько планетарных границ нарушено?', ['3 из 9', '5 из 9', '7 из 9', '9 из 9'], 2],
+  ['Какие планетарные границы ещё не нарушены?', ['Климат и вода', 'Озон и аэрозоли', 'Леса и почвы', 'Азот и фосфор'], 1],
+  ['Кто придумал планетарные границы?', ['Вернадский', 'Рокстрём', 'Коммонер', 'Элтон'], 1],
+  ['Насколько 2024 год был теплее доиндустриального уровня?', ['+0,5 °C', '+1,1 °C', '+1,55 °C', '+3 °C'], 2],
+  ['Во сколько раз быстрее мира теплеет Россия?', ['Так же', 'В 1,5 раза', 'В 2,5 раза', 'В 10 раз'], 2],
+  ['Сколько людей будет на пике (2080-е)?', ['8,2 млрд', '10,3 млрд', '12 млрд', '15 млрд'], 1],
+  ['Какая доля России покрыта лесом?', ['14,3 %', '30 %', '46,4 %', '80 %'], 2],
+  ['Сколько Целей устойчивого развития ООН?', ['9', '12', '17', '30'], 2],
+  ['Что требует Парижское соглашение?', ['Запрет фреонов', 'Потепление ниже 2 °C', 'Охрану 30 % природы', 'Запрет пластика'], 1],
+  ['Что значит «30 к 30»?', ['30 % природы под охрану к 2030', '30 стран к 2030', 'Минус 30 % CO₂', '30 новых заповедников'], 0],
+  ['Что запретил Монреальский протокол?', ['Пластик', 'Фреоны', 'Уголь', 'Пестициды'], 1],
+  ['Какой сценарий по отходам самый дорогой (ЮНЕП)?', ['Ничего не менять', 'Переработка', 'Замкнутый цикл', 'Все одинаковые'], 0],
+  ['Первый этап очистки сточных вод?', ['Биологический', 'Механический', 'Хлорирование', 'Обработка осадка'], 1],
+  ['Кто разлагает органику при биологической очистке?', ['Хлор', 'Бактерии активного ила', 'Песок', 'Озон'], 1],
+  ['Что делают при коагуляции воды?', ['Убивают микробов', 'Склеивают частицы в хлопья', 'Нагревают', 'Добавляют фтор'], 1],
+  ['Почему пищевые цепи короткие?', ['Мало видов', 'Правило 10 % энергии', 'Много хищников', 'Мало воды'], 1],
+  ['Что такое устойчивое развитие?', ['Рост любой ценой', 'Не отнимать возможностей у будущих поколений', 'Отказ от промышленности', 'Только охрана лесов'], 1]
+];
+
+
+
+var KEY='eco-referat-v1';
+var S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function md(t){return esc(t).replace(/==(.+?)==/g,'<mark>$1</mark>')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+var V=document.getElementById('view');
+var tab=S.tab||'story';
+
+function setTab(t){tab=t;S.tab=t;save();
+  document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
+  ({story:story,mnemo:mnemo,cards:cards,quiz:quiz})[t]();window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){setTab(b.dataset.tab)}});
+
+/* ——— Пересказ ——— */
+var sp=0, checked={};
+function story(){
+  var done=S.story||{};
+  var h='<p class="lead">'+md(STORY.intro)+' Расскажи каждый шаг своими словами (вслух или письменно), потом проверь себя.</p>';
+  h+='<div class="steps">'+STORY.parts.map(function(p,i){return '<span class="'+(i===sp?'on':(done[i]!=null?'done':''))+'" data-sp="'+i+'">'+esc(p.t.replace(/^\d\.\s*/,''))+(done[i]!=null?' '+done[i]+'/'+p.pts.length:'')+'</span>'}).join('')+'</div>';
+  var p=STORY.parts[sp];
+  h+='<div class="card"><h2>'+esc(p.t)+' — '+esc(p.sub)+'</h2><p class="small">Подсказка: '+esc(p.hint)+'</p>';
+  h+='<textarea id="say" placeholder="Напиши, что помнишь, или расскажи вслух…"></textarea>';
+  h+='<div id="chk"></div><div class="row" id="sbtn"><button class="btn primary" id="reveal">Проверить себя</button></div></div>';
+  if(Object.keys(done).length===STORY.parts.length) h+='<div class="card">'+md(STORY.outro)+'</div>';
+  V.innerHTML=h;
+  V.querySelectorAll('[data-sp]').forEach(function(e){e.onclick=function(){sp=+e.dataset.sp;story()}});
+  document.getElementById('reveal').onclick=function(){
+    checked={};
+    document.getElementById('chk').innerHTML='<p class="small">Отметь, что ты вспомнил:</p>'+p.pts.map(function(t,i){return '<label class="pt"><input type="checkbox" data-i="'+i+'"><span>'+esc(t)+'</span></label>'}).join('');
+    document.getElementById('sbtn').innerHTML='<button class="btn primary" id="next">'+(sp<STORY.parts.length-1?'Дальше':'Готово')+'</button>';
+    document.getElementById('next').onclick=function(){
+      var n=V.querySelectorAll('#chk input:checked').length;
+      S.story=S.story||{};S.story[sp]=n;save();
+      if(sp<STORY.parts.length-1)sp++;story();
+    };
+  };
+}
+
+/* ——— Запоминалки ——— */
+function mnemo(){
+  var hide=!!S.mnHide;
+  var h='<p class="lead">Короткие «крючки» для цифр и списков. Прочитай, потом включи «Закрыть ответы» и вспоминай сам: нажми на карточку, чтобы проверить.</p>';
+  h+='<div class="row" style="margin-bottom:12px"><button class="btn" id="mnt">'+(hide?'Открыть все ответы':'Закрыть ответы')+'</button></div>';
+  h+=MNEMO.map(function(m,i){return '<div class="card mn'+(hide?' mn-hide':'')+'" data-mi="'+i+'"><div class="big">'+esc(m.big)+'</div><div><h3>'+esc(m.k)+' · <span class="small">'+esc(m.t)+'</span></h3><div class="m-body"><p>'+md(m.m)+'</p>'+(m.tip?'<p class="tip">'+md(m.tip)+'</p>':'')+'</div></div></div>'}).join('');
+  V.innerHTML=h;
+  document.getElementById('mnt').onclick=function(){S.mnHide=!hide;save();mnemo()};
+  V.querySelectorAll('[data-mi]').forEach(function(e){e.onclick=function(){if(S.mnHide)e.classList.toggle('mn-hide')}});
+}
+
+/* ——— Карточки ——— */
+var deck=null, open=false;
+function newDeck(onlyWeak){
+  var known=S.known||{};
+  var ids=CARDS.map(function(_,i){return i}).filter(function(i){return !onlyWeak||!known[i]});
+  if(!ids.length)ids=CARDS.map(function(_,i){return i});
+  deck={q:shuffle(ids),total:ids.length,done:0};open=false;
+}
+function cards(){
+  if(!deck)newDeck(true);
+  var known=S.known||{};var nk=Object.keys(known).filter(function(k){return known[k]}).length;
+  var h='<p class="lead">Нажми на карточку — увидишь ответ. «Не знаю» — карточка вернётся через пару шагов, пока не выучишь.</p>';
+  h+='<div class="small">Выучено: '+nk+' из '+CARDS.length+' · в этом круге осталось '+deck.q.length+'</div><div class="bar"><i style="width:'+(100*nk/CARDS.length)+'%"></i></div>';
+  if(!deck.q.length){
+    h+='<div class="card" style="text-align:center"><h2>Круг пройден! 🎉</h2><p class="small">Выучено '+nk+' из '+CARDS.length+'.</p><div class="row"><button class="btn primary" id="weak">Повторить невыученные</button><button class="btn" id="all">Все заново</button></div></div>';
+    V.innerHTML=h;
+    document.getElementById('weak').onclick=function(){newDeck(true);cards()};
+    document.getElementById('all').onclick=function(){newDeck(false);cards()};
+    return;
+  }
+  var c=CARDS[deck.q[0]];
+  h+='<div class="card flash" id="fl"><div class="q">'+esc(c[0])+'</div>'+(open?'<div class="a">'+esc(c[1])+'</div>':'<div class="hint">нажми, чтобы увидеть ответ</div>')+'</div>';
+  h+=open?'<div class="row"><button class="btn bad" id="no">Не знаю</button><button class="btn good" id="yes">Знаю</button></div>':'<div class="row"><button class="btn primary" id="show">Показать ответ</button></div>';
+  h+='<p class="small" style="margin-top:14px"><a href="#" id="reset" style="color:var(--muted)">Сбросить прогресс карточек</a></p>';
+  V.innerHTML=h;
+  var flip=function(){open=!open;cards()};
+  document.getElementById('fl').onclick=flip;
+  if(!open)document.getElementById('show').onclick=flip;
+  else{
+    document.getElementById('yes').onclick=function(){S.known=S.known||{};S.known[deck.q[0]]=1;save();deck.q.shift();open=false;cards()};
+    document.getElementById('no').onclick=function(){S.known=S.known||{};S.known[deck.q[0]]=0;save();var id=deck.q.shift();deck.q.splice(Math.min(3,deck.q.length),0,id);open=false;cards()};
+  }
+  document.getElementById('reset').onclick=function(e){e.preventDefault();S.known={};save();newDeck(false);cards()};
+}
+
+/* ——— Тест ——— */
+var Q=null;
+function newQuiz(){var qs=shuffle(QUIZ.map(function(_,i){return i})).slice(0,10);Q={qs:qs,i:0,score:0,wrong:[],ans:null,opts:null}}
+function quiz(){
+  if(!Q)newQuiz();
+  var h='<p class="lead">10 случайных вопросов. Каждый раз набор новый.</p>';
+  if(Q.i>=Q.qs.length){
+    var best=S.best||0;if(Q.score>best){S.best=Q.score;save();best=Q.score}
+    h+='<div class="card"><h2>Результат: '+Q.score+' из '+Q.qs.length+'</h2><p class="small">Лучший результат: '+best+' из 10</p>';
+    if(Q.wrong.length)h+='<p><b>Повтори:</b></p>'+Q.wrong.map(function(k){var q=QUIZ[k];return '<p>• '+esc(q[0])+' — <mark>'+esc(q[1][q[2]])+'</mark></p>'}).join('');
+    else h+='<p>Без ошибок! 🎉</p>';
+    h+='<div class="row"><button class="btn primary" id="again">Ещё раунд</button></div></div>';
+    V.innerHTML=h;document.getElementById('again').onclick=function(){newQuiz();quiz()};return;
+  }
+  var q=QUIZ[Q.qs[Q.i]];
+  if(!Q.opts)Q.opts=shuffle(q[1].map(function(_,i){return i}));
+  h+='<div class="bar"><i style="width:'+(100*Q.i/Q.qs.length)+'%"></i></div>';
+  h+='<div class="card"><div class="qnum">Вопрос '+(Q.i+1)+' из '+Q.qs.length+' · верно '+Q.score+'</div><div class="qtext">'+esc(q[0])+'</div>';
+  h+=Q.opts.map(function(o){var cls='';if(Q.ans!=null){if(o===q[2])cls=' ok';else if(o===Q.ans)cls=' no'}return '<button class="btn opt'+cls+'" data-o="'+o+'"'+(Q.ans!=null?' disabled':'')+'>'+esc(q[1][o])+'</button>'}).join('');
+  if(Q.ans!=null)h+='<div class="row" style="margin-top:8px"><button class="btn primary" id="nq">'+(Q.i<Q.qs.length-1?'Дальше':'Итог')+'</button></div>';
+  h+='</div>';
+  V.innerHTML=h;
+  V.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){var o=+b.dataset.o;Q.ans=o;if(o===q[2])Q.score++;else Q.wrong.push(Q.qs[Q.i]);quiz()}});
+  var nq=document.getElementById('nq');if(nq)nq.onclick=function(){Q.i++;Q.ans=null;Q.opts=null;quiz()};
+}
+setTab(tab);
+</script>
+</body>
+</html>
