@@ -55,8 +55,8 @@ button{font-size:16px; color:inherit; cursor:pointer}
 .icon:hover{background:var(--soft)} .icon:active{transform:scale(.92)}
 .icon svg{width:20px; height:20px; transition:transform .5s var(--ease)}
 [data-theme="dark"] #theme svg{transform:rotate(200deg)}
-#menuBtn{display:none; border-radius:21px; width:auto; padding:0 14px; font-weight:500; font-size:15px}
-html:not(.js) .views,html:not(.js) #theme,html:not(.js) #menuBtn,html:not(.js) .dock,html:not(.js) .go a[href="#game"]{display:none}
+#menuBtn svg{display:none} #menuBtn{display:none; border-radius:21px; width:auto; padding:0 14px; font-weight:500; font-size:15px}
+html:not(.js) .views,html:not(.js) #theme,html:not(.js) #accBtn,html:not(.js) #menuBtn,html:not(.js) .dock,html:not(.js) .go a[href="#game"]{display:none}
 
 /* ===== 4. Первый экран: погружение из воздуха в воду и землю (фотографии) ===== */
 .hero{position:relative; overflow:hidden; color:#fff; background:#0E3F86}
@@ -222,6 +222,14 @@ body.cover mark{display:inline-block}
 .grade{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:26px} .grade .gb{text-align:center; padding:12px 6px} .grade [aria-pressed="true"]{border-color:var(--accent); background:var(--soft)}
 .count{display:flex; flex-wrap:wrap; gap:4px 18px; font:500 15px var(--head); color:var(--muted); margin-top:16px} .count b{color:var(--text)}
 
+/* окно аккаунта */
+#accBtn{position:relative} #accBtn.on{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+dialog{border:0; border-radius:12px; padding:0; width:min(420px,calc(100vw - 28px)); background:var(--bg); color:var(--text)} dialog::backdrop{background:rgba(3,16,14,.6)}
+dialog[open]{animation:rise .3s var(--ease)} #accBox{position:relative; padding:26px 24px 22px} #accBox h2{font-size:30px; font-weight:750; letter-spacing:-.02em; line-height:1.15; margin-bottom:8px; padding-right:40px; overflow-wrap:anywhere}
+#accBox .x{position:absolute; right:12px; top:12px; width:42px; height:42px; font-size:18px} #accBox label{display:block; font:500 15px var(--head); margin-top:16px}
+#accBox input:not([type=checkbox]){display:block; width:100%; margin-top:6px; font:400 18px var(--head); color:var(--text); background:var(--surface); border:2px solid var(--line); border-radius:8px; padding:11px 13px} #accBox input:focus{border-color:var(--accent); outline:none}
+#accBox .ck{display:flex; gap:9px; align-items:center; font-weight:400} #accBox .ck input{width:19px; height:19px; accent-color:var(--accent)} .err{min-height:1.5em; margin-top:10px; font:500 15px/1.5 var(--head); color:var(--bad)} .err+.wide{margin-top:4px}
+
 /* ===== 9. Экраны поменьше ===== */
 @media (max-width:1020px){
   .layout{display:block} #menuBtn{display:block}
@@ -230,7 +238,7 @@ body.cover mark{display:inline-block}
   .menu-open .menu{transform:none; visibility:visible} .menu-open .shade{opacity:1; pointer-events:auto}
 }
 @media (max-width:640px){
-  .top{gap:4px; padding:0 10px} .brand{display:none} .views{margin-left:auto} .views a{padding:9px 8px; font-size:15px} .views a::after{left:8px; right:8px} .icon{width:40px; height:40px}
+  .top{gap:4px; padding:0 10px} .brand{display:none} .views{margin-left:auto} #menuBtn{width:40px; padding:0} #menuBtn span{display:none} #menuBtn svg{display:block; margin:auto} .views a{padding:9px 8px; font-size:15px} .views a::after{left:8px; right:8px} .icon{width:40px; height:40px}
   .hero h1{font-size:17.6vw} .air{height:calc(100vh - 60px); height:calc(100svh - 60px); min-height:640px} .peak{width:100%; height:58%; min-height:0} .peak img{object-position:54% 0} .air .zone{display:none} .hero .btn{padding:10px 20px}
   .q>h3{gap:10px} .def{font-size:19px; padding:14px 16px} .chain,.ex,.in-ex{padding-left:16px; padding-right:16px}
   .band{margin-left:-16px; margin-right:-16px; border-radius:0; height:300px} .band .txt{padding:20px 16px}
@@ -268,9 +276,10 @@ body.cover mark{display:inline-block}
 <div class="bar" id="bar" aria-hidden="true"></div>
 
 <header class="top">
-  <button class="icon" id="menuBtn" aria-expanded="false" aria-controls="menu">Разделы</button>
+  <button class="icon" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Разделы"><span>Разделы</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg></button>
   <a class="brand" href="#theory">Экология</a>
   <nav class="views" aria-label="Страницы"><a href="#theory" data-v="theory">Теория</a><a href="#game" data-v="game">Игра</a><a href="#ticket" data-v="ticket">Билет</a></nav>
+  <button class="icon" id="accBtn" aria-label="Войти в аккаунт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-4 4.2-6 8-6s6.800 2 8 6"/></svg></button>
   <button class="icon" id="theme" aria-label="Сменить светлую и тёмную тему"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
 </header>
 <div class="shade" id="shade"></div>
@@ -1010,6 +1019,8 @@ body.cover mark{display:inline-block}
 </div>
 </main>
 
+<dialog id="acc" aria-label="Аккаунт"><div id="accBox"></div></dialog>
+
 <div class="dock" id="dock" role="group" aria-label="Режим чтения">
   <button id="short" aria-pressed="false">Коротко</button><button id="cover" aria-pressed="false">Скрыть слова</button>
   <button id="up" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
@@ -1034,7 +1045,10 @@ var KEY='eco-zachet-v1', S={};
 try{ S=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
 S.st=S.st||{}; S.seen=S.seen||{}; S.tick=S.tick||0;
 if(!S.game||!S.game.s||!S.game.q) S.game={s:{},q:{}};
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+S.ts=S.ts||{}; // время каждой отметки: по нему сливаем прогресс с разных устройств
+function store(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function save(){ store(); if(Cloud) Cloud.later(); }
+function grade(id,v){ S.st[id]=v; S.ts[id]=Date.now(); save(); paintMarks(); }
 
 /* ----- 2. Светлая и тёмная тема (первый выбор темы — в <head>, чтобы экран не мигал) ----- */
 $('theme').onclick=function(){
@@ -1174,12 +1188,12 @@ $('tch').onchange=function(){ T.ch=this.value; pick(); };
 $('ticket').addEventListener('click',function(e){
   var b=e.target.closest('[data-t]'), g=e.target.closest('[data-g]');
   if(b){ var a=b.getAttribute('data-t'); if(a==='next'){ pick(); jump(0); } else { if(a==='hint') T.hint++; else T.open=true; renderTicket(); } $('tq').focus({preventScroll:true}); }
-  if(g){ S.st[T.id]=+g.getAttribute('data-g'); save(); paintMarks(); pick(); jump(0); }
+  if(g){ grade(T.id,+g.getAttribute('data-g')); pick(); jump(0); }
 });
 addEventListener('keydown',function(e){
-  if(view!=='ticket'||e.ctrlKey||e.metaKey||e.target.closest('select,button,a')) return;
+  if(view!=='ticket'||$('acc').open||e.ctrlKey||e.metaKey||e.target.closest('select,button,a')) return;
   if(e.key===' '&&!T.open){ e.preventDefault(); T.open=true; renderTicket(); }
-  if(T.open&&/^[123]$/.test(e.key)){ S.st[T.id]=+e.key; save(); paintMarks(); pick(); jump(0); }
+  if(T.open&&/^[123]$/.test(e.key)){ grade(T.id,+e.key); pick(); jump(0); }
 });
 
 /* ----- 10. Игра: станции, задания и повторение через 1, 3, 7 и 14 дней ----- */
@@ -1201,7 +1215,7 @@ function endTask(ok){
 }
 function finish(){
   var r=G.tasks?G.good/G.tasks:1, t=day(); G.stars=r>=.9?3:(r>=.7?2:1); G.end=true;
-  if(G.mode!=='mix') Object.keys(G.seen).forEach(function(id){ var o=S.game.q[id], b=G.bad[id]?0:(o&&G.mode==='rev'?Math.min(o.b+1,3):(o?o.b:0)); S.game.q[id]={b:b,d:t+STEP[b]}; });
+  if(G.mode!=='mix') Object.keys(G.seen).forEach(function(id){ var o=S.game.q[id], b=G.bad[id]?0:(o&&G.mode==='rev'?Math.min(o.b+1,3):(o?o.b:0)); S.game.q[id]={b:b,d:t+STEP[b],u:Date.now()}; });
   if(G.mode==='st') S.game.s[G.st]=Math.max(S.game.s[G.st]||0,G.stars); save();
 }
 function renderGame(){
@@ -1269,6 +1283,110 @@ $('gbox').addEventListener('click',function(e){
 
 paintMarks(); setCurrent(ids[0]); route();
 var first=location.hash&&view==='theory'&&$(decodeURIComponent(location.hash.slice(1))); if(first) first.scrollIntoView({behavior:'instant'});
+
+/* ----- 11. Аккаунт: вход и общий прогресс на всех устройствах (сервис Supabase, без библиотек) ----- */
+var Cloud=(function(){
+  // Ключ публичный: он только называет проект. Чужие данные закрыты правилами самой базы.
+  var URL_='https://mvbuqhfsayhenwplimxx.supabase.co', PUB='sb_publishable_CtNukbdiGwGAKKfeQC35gw_OvbdXzWh', AK='eco-acc-v1';
+  var A=null, timer=null, busy=null, again=false, note='', dlg=$('acc'), mode='in';
+  function load(){ try{ A=JSON.parse(localStorage.getItem(AK)); }catch(e){ A=null; } }
+  function keep(){ try{ if(A) localStorage.setItem(AK,JSON.stringify(A)); else localStorage.removeItem(AK); }catch(e){} }
+  load();
+
+  // один запрос к серверу; ошибка всегда приходит с понятным кодом
+  function call(path,method,data,token,extra){
+    var h={apikey:PUB,'Content-Type':'application/json'}, k; if(token) h.Authorization='Bearer '+token; for(k in extra||{}) h[k]=extra[k];
+    return fetch(URL_+path,{method:method,headers:h,body:data?JSON.stringify(data):undefined,cache:'no-store'}).catch(function(){ throw {code:'offline'}; }).then(function(r){
+      return r.text().then(function(t){ var j=null; try{ j=t?JSON.parse(t):null; }catch(e){} if(!r.ok) throw {code:(j&&(j.error_code||j.code))||'http',status:r.status}; return j; }); });
+  }
+  // у Supabase вход по почте, поэтому логин превращаем в условный адрес; письма на него не уходят
+  function mail(login){ return login+'@sosna444.github.io'; }
+  function session(j,login){ A={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user.id,login:login||A.login}; keep(); }
+  // пропуск живёт час, потом обновляем его; блокировка нужна, если сайт открыт в двух вкладках
+  function token(){
+    if(A&&A.exp-Date.now()>60000) return Promise.resolve(A.at);
+    function renew(){ load(); if(!A) throw {code:'out'}; if(A.exp-Date.now()>60000) return A.at;
+      return call('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:A.rt}).then(function(j){ session(j); return A.at; },function(e){ if(e.status>=400&&e.status<500&&e.status!==429){ A.dead=1; keep(); throw {code:'expired'}; } throw e; }); }
+    return navigator.locks?navigator.locks.request('eco-acc',renew):Promise.resolve().then(renew);
+  }
+
+  /* Слияние: по каждому вопросу побеждает более поздняя отметка, звёзды — лучший результат */
+  function pack(){ return {st:S.st,ts:S.ts,seen:S.seen,tick:S.tick,game:S.game}; }
+  function merge(o){
+    var before=JSON.stringify(pack()), k, a, b; o=o||{}; o.st=o.st||{}; o.ts=o.ts||{}; o.seen=o.seen||{}; o.game=o.game||{}; o.game.s=o.game.s||{}; o.game.q=o.game.q||{};
+    for(k in o.st) if(!S.st[k]||(o.ts[k]||0)>(S.ts[k]||0)){ S.st[k]=o.st[k]; S.ts[k]=o.ts[k]||0; }
+    for(k in o.seen) S.seen[k]=Math.max(S.seen[k]||0,o.seen[k]);
+    S.tick=Math.max(S.tick,o.tick||0);
+    for(k in o.game.s) S.game.s[k]=Math.max(S.game.s[k]||0,o.game.s[k]);
+    for(k in o.game.q){ a=S.game.q[k]; b=o.game.q[k]; if(!a||(b.u||0)>(a.u||0)||((b.u||0)===(a.u||0)&&b.d>a.d)) S.game.q[k]=b; }
+    return JSON.stringify(pack())!==before;
+  }
+  function wipe(){ S.st={}; S.ts={}; S.seen={}; S.tick=0; S.game={s:{},q:{}}; S.owner=null; }
+  function refresh(){ paintMarks(); if(view==='game'&&!G) renderGame(); if(view==='ticket'&&T.id&&!T.open&&!T.hint) renderTicket(); }
+
+  // забрать с сервера → слить с тем, что на устройстве → записать обратно
+  function sync(){
+    if(!A||A.dead) return Promise.resolve(false); if(busy){ again=true; return busy; }
+    clearTimeout(timer); var uid=A.uid; say('Сохраняю…');
+    busy=token().then(function(t){ return call('/rest/v1/progress?select=data','GET',null,t).then(function(rows){
+      if(!A||A.uid!==uid) throw {code:'out'};
+      if(S.owner&&S.owner!==uid) wipe(); S.owner=uid; // прогресс другого человека не смешиваем
+      var server=rows&&rows[0]?rows[0].data:null, changed=merge(server); store(); if(changed) refresh();
+      if(server&&same(server,pack())) return;
+      return call('/rest/v1/progress?on_conflict=user_id','POST',{user_id:uid,data:pack(),updated_at:new Date().toISOString()},t,{Prefer:'resolution=merge-duplicates,return=minimal'}); }); })
+      .then(function(){ busy=null; say('Прогресс сохранён в аккаунте.'); if(again){ again=false; later(); } return true; },function(e){ busy=null; again=false; say(text(e)); if(e.code==='expired') paint(); return false; });
+    return busy;
+  }
+  function sorted(v){ if(!v||typeof v!=='object') return v; var o={}; Object.keys(v).sort().forEach(function(k){o[k]=sorted(v[k]);}); return o; }
+  function same(a,b){ return JSON.stringify(sorted(a))===JSON.stringify(sorted(b)); }
+  function later(){ if(!A||A.dead) return; clearTimeout(timer); timer=setTimeout(sync,1500); }
+
+  function text(e){
+    var c=e&&e.code, m={offline:'Нет связи. Прогресс сохранён на этом устройстве и уйдёт в аккаунт позже.',invalid_credentials:'Логин или пароль не подходят.',user_already_exists:'Такой логин уже занят. Придумайте другой или войдите.',email_exists:'Такой логин уже занят. Придумайте другой или войдите.',weak_password:'Пароль слишком простой. Возьмите длиннее, с буквами и цифрами.',expired:'Вход устарел. Войдите ещё раз, прогресс на месте.',
+      email_not_confirmed:'Вход пока не настроен: в Supabase надо выключить Confirm email.',over_email_send_rate_limit:'Вход пока не настроен: в Supabase надо выключить Confirm email.',PGRST205:'База ещё не настроена: в Supabase надо один раз запустить текст для SQL Editor.','42501':'База ещё не настроена: в Supabase надо один раз запустить текст для SQL Editor.',over_request_rate_limit:'Слишком много попыток. Подождите пару минут.'};
+    return m[c]||(e&&e.status===429?m.over_request_rate_limit:'Сервер не ответил как надо. Попробуйте ещё раз через минуту.');
+  }
+
+  /* окно аккаунта */
+  function say(t){ note=t; var n=$('accNote'); if(n&&A) n.textContent=t; }
+  function paint(err){
+    var inn=A&&!A.dead; $('accBtn').classList.toggle('on',!!inn); $('accBtn').setAttribute('aria-label',inn?'Аккаунт: '+A.login:'Войти в аккаунт');
+    var h='<button class="quiet x" data-a="close" aria-label="Закрыть">✕</button>';
+    if(inn) h+='<h2>'+esc(A.login)+'</h2><p id="accNote" role="status">'+esc(note)+'</p><p class="gsub">Отметки, звёзды и повторения одинаковы на всех устройствах, где вы вошли.</p><button class="btn main wide" data-a="out">Выйти</button>'+(mode==='del'?'<p class="gfb no">Аккаунт и весь прогресс в нём сотрутся навсегда.</p><div class="gm" style="margin-top:9px"><button class="gb" data-a="keep">Оставить</button><button class="gb" data-a="del2">Удалить навсегда</button></div>':'<button class="quiet" data-a="del" style="margin-top:12px">Удалить аккаунт</button>');
+    else{ var up=mode==='up'; h+='<h2>'+(up?'Новый аккаунт':'Вход')+'</h2><p class="gsub">'+(up?'Почта не нужна. Запишите пароль: восстановить его нельзя.':'Прогресс станет общим для телефона и компьютера.')+'</p><form id="accForm" novalidate><label>Логин<input id="accLogin" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" value="'+esc((A&&A.login)||'')+'"></label><label>Пароль<input id="accPass" type="password" autocomplete="'+(up?'new':'current')+'-password" maxlength="64"></label><label class="ck"><input type="checkbox" id="accShow"> Показать пароль</label><p class="err" id="accErr" role="alert">'+esc(err||(A&&A.dead?text({code:'expired'}):''))+'</p><button class="btn main wide" id="accGo">'+(up?'Создать аккаунт':'Войти')+'</button></form><button class="quiet" data-a="'+(up?'in':'up')+'" style="margin-top:12px">'+(up?'У меня уже есть аккаунт':'Создать аккаунт')+'</button>'; }
+    $('accBox').innerHTML=h;
+  }
+  function open(){ mode='in'; paint(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); if(A) sync(); }
+  function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  $('accBtn').onclick=open;
+  dlg.addEventListener('change',function(e){ if(e.target.id==='accShow') $('accPass').type=e.target.checked?'text':'password'; });
+  dlg.addEventListener('submit',function(e){
+    e.preventDefault(); var login=$('accLogin').value.trim().toLowerCase(), pass=$('accPass').value, up=mode==='up', err=$('accErr'), go=$('accGo');
+    if(!/^[a-z0-9](?:[a-z0-9_-]{1,18}[a-z0-9])$/.test(login)){ err.textContent='Логин: от 3 до 20 латинских букв и цифр, внутри можно - и _.'; $('accLogin').focus(); return; }
+    if(pass.length<8){ err.textContent='Пароль: не меньше 8 символов.'; $('accPass').focus(); return; }
+    go.disabled=true; err.textContent='';
+    call(up?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',{email:mail(login),password:pass}).then(function(j){
+      if(!j||!j.access_token) throw {code:'email_not_confirmed'}; // сервер ждёт письма — значит, не выключено подтверждение
+      session(j,login); mode='in'; note=''; paint(); return sync();
+    }).catch(function(x){ go.disabled=false; err.textContent=text(x); });
+  });
+  dlg.addEventListener('click',function(e){
+    if(e.target===dlg) return close(); var b=e.target.closest('[data-a]'); if(!b) return; var a=b.getAttribute('data-a');
+    if(a==='close') close();
+    else if(a==='in'||a==='up'){ mode=a; paint(); $('accLogin').focus(); }
+    else if(a==='del'||a==='keep'){ mode=a==='del'?'del':'in'; paint(); }
+    else if(a==='out'){ // сначала сохраняем, потом убираем прогресс с этого устройства
+      b.disabled=true; (busy||Promise.resolve()).then(sync).then(function(ok){ if(!ok){ b.disabled=false; say('Не вышел: сначала надо сохранить прогресс, а связи нет.'); return; }
+        var t=A.at; A=null; keep(); wipe(); store(); refresh(); mode='in'; paint(); call('/auth/v1/logout?scope=local','POST',null,t).catch(function(){}); }); }
+    else if(a==='del2'){ b.disabled=true; token().then(function(t){ return call('/rest/v1/rpc/delete_me','POST',{},t); }).then(function(){ A=null; keep(); S.owner=null; store(); mode='in'; paint(); },function(x){ b.disabled=false; say(text(x)); }); }
+  });
+  // сверяемся при открытии, при возврате на вкладку и когда появилась связь
+  document.addEventListener('visibilitychange',function(){ if(!A) return; sync(); }); addEventListener('online',function(){ sync(); });
+  addEventListener('storage',function(e){ if(e.key===AK){ load(); paint(); } });
+  paint(); 
+  return {later:later,sync:sync};
+})();
+Cloud.sync();
 })();
 </script>
 </body>
