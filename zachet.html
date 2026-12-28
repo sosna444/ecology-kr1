@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Защита: браузер выполнит только скрипты с этими отпечатками. Изменили скрипт — отпечаток надо пересчитать -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f1HoL5xBld08uLKnVttkgAO10RWLAyUP4FIiMKm63TQ=' 'sha256-nymRCRXOKf2t89L4XayrF5ptuZFC6pRLessz9Lo2rkI=' 'sha256-QL5NGwczNc0kPjPX/UEn1++/J4JmHlKv+doiaU+I11w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://mvbuqhfsayhenwplimxx.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f1HoL5xBld08uLKnVttkgAO10RWLAyUP4FIiMKm63TQ=' 'sha256-nymRCRXOKf2t89L4XayrF5ptuZFC6pRLessz9Lo2rkI=' 'sha256-QniYTtoAo25I1/W1mT3N7XVMQjDvDZxWWG/NhvJZ4oc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://mvbuqhfsayhenwplimxx.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F7F7">
@@ -237,12 +237,12 @@ dialog[open]{animation:rise .3s var(--ease)} #accBox{position:relative; padding:
 .s1{--s:#947000} .s2{--s:#7A3FA8} .s3{--s:#2563B8} .s4{--s:#B3202E} .s5{--s:#3F7F2A} .s6{--s:#C93A86} .s7{--s:#BD540B} .s8{--s:#6B6B6B}
 [data-theme="dark"] .s1{--s:#E8C547} [data-theme="dark"] .s2{--s:#C79BEE} [data-theme="dark"] .s3{--s:#86B4F2} [data-theme="dark"] .s4{--s:#F0707A} [data-theme="dark"] .s5{--s:#93CC78} [data-theme="dark"] .s6{--s:#F59AC8} [data-theme="dark"] .s7{--s:#F29A55} [data-theme="dark"] .s8{--s:#B5B5B5}
 .ast{font:800 1.25em/0 var(--head); color:var(--s)} .tri b{font:800 1.5em/0 var(--head); color:var(--s); vertical-align:-.22em}
-.nums a{position:relative} .nums .ast{position:absolute; right:1px; top:8px; font-size:15px} .nums a[aria-current] .ast{color:inherit}
+.nums a{position:relative} .nums a.has{padding-bottom:9px} .asts{position:absolute; left:0; right:0; bottom:0; height:6px; display:flex; justify-content:center; gap:1px} .nums .ast{font-size:15px} .nums a[aria-current] .ast{color:inherit}
 .q{position:relative} .js .q>h3{padding-right:46px} .sbox{position:absolute; right:-8px; top:36px}
-.sb{width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; background:none; color:var(--s,var(--muted)); transition:background-color .2s} .sb:hover,.sb[aria-expanded="true"]{background:var(--soft)} .sb svg{width:22px; height:22px} .sb:not([class*=" s"]) svg{opacity:.55}
+.sb{width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; background:none; color:var(--s,var(--muted)); transition:background-color .2s} .sb:hover,.sb[aria-expanded="true"]{background:var(--soft)} .sb svg{width:22px; height:22px} .sb:not(.on) svg{opacity:.55} .sb i{display:block; color:var(--s)} .sb i svg{display:block} .sb.n2,.sb.n3{display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:1px 2px; padding:4px} .sb.n2 svg{width:16px; height:16px} .sb.n3 svg{width:13px; height:13px}
 .spal{display:flex; flex-wrap:wrap; gap:4px; width:fit-content; margin:0 0 16px; padding:6px; background:var(--surface); border:1px solid var(--line); border-radius:12px; animation:rise .25s var(--ease)}
 .spal button:not(.quiet){position:relative; width:46px; height:48px; border:2px solid transparent; border-radius:8px; background:none; color:var(--s)} .spal button:not(.quiet):hover{background:var(--soft)} .spal button[aria-pressed="true"]{border-color:var(--s)} .spal svg{width:24px; height:24px; display:block; margin:-6px auto 0} .spal span{position:absolute; left:0; right:0; bottom:2px; font:500 13px/1 var(--head); color:var(--muted)} .spal .quiet{padding:0 12px; min-height:44px}
-p.tri{font:500 15px/1.7 var(--head); color:var(--muted); margin:-6px 0 16px} .gsub .tri,.fh .tri{margin-left:8px; white-space:nowrap}
+p.tri{font:500 15px/1.7 var(--head); color:var(--muted)} #theory .sline,.sbox{overflow-anchor:none} .sline p:first-of-type{margin-top:-6px} .sline p:last-of-type{margin-bottom:16px} .gsub .tri,.fh .tri{margin-left:8px}
 .tqr{display:grid; grid-template-columns:1fr auto; gap:6px; align-items:start} .tqr .sb{margin:-4px -8px 0 0}
 .mystars{margin:16px 8px 0; padding-top:14px; border-top:1px solid var(--line); font-family:var(--head)} .mystars h2{font-size:15px; font-weight:600; margin-bottom:6px} .mystars p{display:flex; flex-wrap:wrap; gap:0 4px; align-items:center; font-size:15px} .mystars .ast{font-size:24px; width:20px; padding-top:9px} .mystars a{color:var(--text); padding:5px 6px; text-decoration:none; border-radius:6px} .mystars a:hover{background:var(--soft)} .mystars .hint{display:block; font-size:14px; line-height:1.45; color:var(--muted); margin-top:8px}
 .picks{display:grid; grid-template-columns:auto auto; gap:4px 14px; justify-content:start; margin-top:18px} .picks label:nth-of-type(1){grid-area:1/1} .picks label:nth-of-type(2){grid-area:1/2} .note{margin-bottom:14px}
@@ -336,7 +336,7 @@ button,a,summary,label,select{touch-action:manipulation; -webkit-tap-highlight-c
   .plus table,.plus tbody,.plus tr,.plus td{display:block} .plus thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)} .plus tr{padding:10px 0; border-bottom:1px solid var(--line)} .plus td{border:0; padding:1px 0}
   .plus td:not(.first)::before{content:attr(data-l) ": "; font:400 15px var(--head); color:var(--muted)} .plus td[data-l="Простыми словами"]::before{content:none}
 }
-@media (max-width:640px){p.tri a{display:inline-block; padding:9px 0} .mystars a{min-width:44px; min-height:44px; display:grid; place-items:center; font-size:16px} .mystars .ast{padding-top:12px} .spal{display:grid; grid-template-columns:repeat(4,1fr); width:100%} .spal button:not(.quiet){width:100%} .spal .quiet{grid-column:1/-1} .js .q>h3{padding-right:38px} .nums .ast{right:3px; top:11px; font-size:19px}}
+@media (max-width:640px){p.tri a{display:inline-block; padding:9px 0} .mystars a{min-width:44px; min-height:44px; display:grid; place-items:center; font-size:16px} .mystars .ast{padding-top:12px} .spal{display:grid; grid-template-columns:repeat(4,1fr); width:100%} .spal button:not(.quiet){width:100%} .spal .quiet{grid-column:1/-1} .js .q>h3{padding-right:38px} .nums a.has{padding-bottom:12px} .asts{height:7px} .nums .ast{font-size:19px}}
 @media print{.sbox,.spal,.find{display:none!important}}
 
 /* ===== 11. Шрифты Geologica и Literata вшиты в файл, поэтому сайт работает без интернета ===== */
@@ -1242,7 +1242,8 @@ function clean(o){
   Object.keys(KEYS).forEach(function(id){
     var v=num(own(st,id),0,3), q=own(gq,id); if(v){ r.st[id]=v; r.ts[id]=num(own(ts,id),0,soon)||0; }
     if((v=num(own(seen,id),0,1e9))) r.seen[id]=v;
-    v=obj(own(sr,id)); if(num(v.c,0,8)!==null) r.star[id]={c:num(v.c,0,8),u:num(v.u,0,soon)||0}; // звёздочка: номер цвета и время
+    v=obj(own(sr,id)); var m=num(v.m,0,255), one=num(v.c,0,8); if(m===null&&one!==null) m=one?1<<one-1:0; // раньше цвет был один, переводим
+    if(m!==null) r.star[id]={m:m,u:num(v.u,0,soon)||0}; // звёздочки: набор цветов (по биту на цвет) и время
     if(q&&typeof q==='object'&&num(q.d,0,1e6)!==null) r.game.q[id]={b:num(q.b,0,3)||0,d:num(q.d,0,1e6),u:num(q.u,0,soon)||0};
   });
   STATIONS.forEach(function(s,i){ var v=num(own(gs,i),0,3); if(v) r.game.s[i]=v; });
@@ -1418,41 +1419,48 @@ addEventListener('keydown',function(e){
   if(T.open&&/^[123]$/.test(e.key)){ grade(T.id,+e.key); pick(); jump(0); }
 });
 
-/* ----- 8а. Звёздочки: человек сам отмечает вопросы, один цвет — одна группа ----- */
+/* ----- 8а. Звёздочки: человек сам отмечает вопросы, один цвет — одна группа, у вопроса может быть несколько цветов ----- */
 var COL=['','Жёлтая','Фиолетовая','Синяя','Красная','Зелёная','Розовая','Оранжевая','Серая'], DEF={}, starPick=null;
-TRI.forEach(function(t,i){ t.forEach(function(id){ DEF[id]=i+1; }); }); // готовые тройки; своя отметка важнее
-function starOf(id){ return S.star[id]?S.star[id].c:DEF[id]||0; }
-function group(c){ return ids.filter(function(id){ var s=starOf(id); return c?s===c:s; }); }
-function star(id){ var c=starOf(id); return c?' <span class="tri s'+c+'"><b>*</b> '+COL[c]+'</span>':''; }
+TRI.forEach(function(t,i){ t.forEach(function(id){ DEF[id]=(DEF[id]||0)|1<<i; }); }); // готовые тройки; своя отметка важнее
+function mask(id){ return S.star[id]?S.star[id].m:DEF[id]||0; }
+function starsOf(id){ var m=mask(id), r=[]; for(var i=1;i<COL.length;i++) if(m>>i-1&1) r.push(i); return r; }
+function group(c){ return ids.filter(function(id){ return c?mask(id)>>c-1&1:mask(id); }); }
+function star(id){ var c=starsOf(id); return c.length?' <span class="tri">'+c.map(function(x){return '<b class="s'+x+'">*</b>';}).join('')+' '+names(c)+'</span>':''; }
+function names(c){ return c.map(function(x,i){return i?COL[x].toLowerCase():COL[x];}).join(', '); }
 function label(id){ return id.slice(1)+' ('+(id[0]==='a'?'первый':'второй')+' список)'; }
 var STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4.500v15M5.500 8.250l13 7.500M18.500 8.250l-13 7.500"/></svg>';
-function starBtn(id){ var c=starOf(id); return '<button class="sb'+(c?' s'+c:'')+'" data-star="'+id+'" aria-expanded="'+(starPick===id)+'" aria-label="'+(c?'Звёздочка: '+COL[c].toLowerCase()+'. Изменить':'Поставить звёздочку')+'">'+STAR+'</button>'; }
-function palette(id){ // выбор цвета; цифра — сколько вопросов уже в группе
-  var c=starOf(id), h='<div class="spal" role="group" aria-label="Цвет звёздочки">'; if(starPick!==id) return '';
-  for(var i=1;i<COL.length;i++){ var n=group(i).length; h+='<button class="s'+i+'" data-id="'+id+'" data-c="'+i+'" aria-pressed="'+(c===i)+'" aria-label="'+COL[i]+', вопросов: '+n+'">'+STAR+'<span>'+(n||'')+'</span></button>'; }
-  return h+(c?'<button class="quiet" data-id="'+id+'" data-c="0">Убрать</button>':'')+'</div>';
+function starBtn(id){ var c=starsOf(id); return '<button class="sb'+(c.length?' on n'+Math.min(c.length,3):'')+'" data-star="'+id+'" aria-expanded="'+(starPick===id)+'" aria-label="'+(c.length?'Звёздочки: '+names(c)+'. Изменить':'Поставить звёздочку')+'">'+(c.length?c.map(function(x){return '<i class="s'+x+'">'+STAR+'</i>';}).join(''):STAR)+'</button>'; }
+function palette(id){ // каждый цвет включается и выключается отдельно; цифра — сколько вопросов уже в группе
+  if(starPick!==id) return ''; var h='<div class="spal" role="group" aria-label="Цвета звёздочек">';
+  for(var i=1;i<COL.length;i++){ var n=group(i).length; h+='<button class="s'+i+'" data-id="'+id+'" data-c="'+i+'" aria-pressed="'+!!(mask(id)>>i-1&1)+'" aria-label="'+COL[i]+', вопросов: '+n+'">'+STAR+'<span>'+(n||'')+'</span></button>'; }
+  return h+'<button class="quiet" data-id="'+id+'" data-c="0">Готово</button></div>';
 }
 function starLine(id){
-  var c=starOf(id), o=c?group(c).filter(function(x){return x!==id;}):[]; if(!c) return '';
-  return '<p class="tri s'+c+'"><b>*</b> '+COL[c]+' группа'+(o.length?'. Ещё в ней: '+o.map(function(x){return '<a href="#'+x+'" title="'+esc(byId[x].title)+'">'+label(x)+'</a>';}).join(', '):'. Других вопросов в ней пока нет')+'</p>';
+  return starsOf(id).map(function(c){ var o=group(c).filter(function(x){return x!==id;});
+    return '<p class="tri s'+c+'"><b>*</b> '+COL[c]+' группа'+(o.length?'. Ещё в ней: '+o.map(function(x){return '<a href="#'+x+'" title="'+esc(byId[x].title)+'">'+label(x)+'</a>';}).join(', '):'. Других вопросов в ней пока нет')+'</p>'; }).join('');
 }
 function paintStars(){
   qs.forEach(function(q){ var id=q.id, b=q.querySelector('.sbox'), l=q.querySelector('.sline'); b.innerHTML=starBtn(id); l.innerHTML=palette(id)+starLine(id); });
-  all('.nums a').forEach(function(a){ var c=starOf(a.getAttribute('data-id')), i=a.querySelector('.ast'); if(i) a.removeChild(i); if(c) a.insertAdjacentHTML('beforeend','<i class="ast s'+c+'" aria-hidden="true">*</i>'); });
-  var h='<h2>Звёздочки</h2>', o='<option value="new">Сначала новые</option><option value="weak">Не знаю и повторить</option><option value="mix">Все вперемешку</option>', n=0;
+  all('.nums a').forEach(function(a){ var c=starsOf(a.getAttribute('data-id')), i=a.querySelector('.asts'); if(i) a.removeChild(i); a.classList.toggle('has',!!c.length);
+    if(c.length) a.insertAdjacentHTML('beforeend','<span class="asts" aria-hidden="true">'+c.slice(0,3).map(function(x){return '<i class="ast s'+x+'">*</i>';}).join('')+'</span>'); });
+  var h='<h2>Звёздочки</h2>', all_=group(0).length, o='<option value="new">Сначала новые</option><option value="weak">Не знаю и повторить</option><option value="mix">Все вперемешку</option>', n=0;
   for(var c=1;c<COL.length;c++){ var g=group(c); if(!g.length) continue; n+=g.length;
     h+='<p class="s'+c+'"><b class="ast" title="'+COL[c]+'">*</b>'+g.map(function(x){return '<a href="#'+x+'" title="'+esc(byId[x].title)+'">'+label(x).replace('первый список','1').replace('второй список','2')+'</a>';}).join('')+'</p>'; }
   $('mystars').innerHTML=h+'<p class="hint">'+(n?'В скобках номер списка. ':'')+'Чтобы отметить вопрос, нажмите * справа от него.</p>';
-  if(n){ o+='<option value="tri">Со звёздочкой, все ('+n+')</option>'; for(c=1;c<COL.length;c++) if((g=group(c)).length) o+='<option value="s'+c+'">* '+COL[c]+' группа ('+g.length+')</option>'; }
+  if(n){ o+='<option value="tri">Со звёздочкой, все ('+all_+')</option>'; for(c=1;c<COL.length;c++) if((g=group(c)).length) o+='<option value="s'+c+'">* '+COL[c]+' группа ('+g.length+')</option>'; }
   $('tmode').innerHTML=o; $('tmode').value=T.mode; if($('tmode').selectedIndex<0) $('tmode').value=T.mode='new';
 }
-function setStar(id,c){ S.star[id]={c:c,u:Date.now()}; starPick=null; save(); paintStars(); }
+function setStar(id,c){ if(!c) starPick=null; else { S.star[id]={m:mask(id)^1<<c-1,u:Date.now()}; save(); } }
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-star]'), c=e.target.closest('.spal [data-c]'), id, box;
+  var col=c?c.getAttribute('data-c'):'0';
   if(b){ id=b.getAttribute('data-star'); starPick=starPick===id?null:id; } else if(c){ id=c.getAttribute('data-id'); setStar(id,+c.getAttribute('data-c')); }
   else { if(!starPick||e.target.closest('.spal')) return; starPick=null; } // нажали мимо — закрыть выбор
+  // список групп под палитрой растёт, поэтому держим экран на месте
+  var top0=id&&view==='theory'?byId[id].el.getBoundingClientRect().top:null;
   paintStars(); if(view==='ticket') renderTicket();
-  if(id){ box=view==='ticket'?$('tk'):byId[id].el; (box.querySelector(starPick?'.spal [aria-pressed="true"],.spal button':'.sb')||box).focus({preventScroll:true}); }
+  if(top0!==null) scrollBy({top:byId[id].el.getBoundingClientRect().top-top0,behavior:'instant'});
+  if(id){ box=view==='ticket'?$('tk'):byId[id].el; (box.querySelector(starPick?'.spal [data-c="'+(col==='0'?1:col)+'"]':'.sb')||box).focus({preventScroll:true}); }
 });
 addEventListener('keydown',function(e){ if(e.key==='Escape'&&starPick){ var id=starPick; starPick=null; paintStars(); if(view==='ticket') renderTicket(); (view==='ticket'?$('tk'):byId[id].el).querySelector('.sb').focus({preventScroll:true}); } });
 
